@@ -346,7 +346,166 @@
     .menu-grid { grid-template-columns: 1fr; }
     .specials-grid { grid-template-columns: 1fr; }
   }
+    <style>
+/* ── MENU SECTION STYLES ── */
+#menu { background: #0f0a04; padding: 5rem 0; }
+.menu-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 
+/* Section heading */
+.menu-section-label {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  color: #e8831a;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+.menu-section-title {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  text-align: center;
+  color: #fdf6e9;
+  margin-bottom: 0.5rem;
+}
+.menu-section-title span { color: #d4a94a; }
+.menu-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin: 1.2rem auto 3rem;
+}
+.menu-divider-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, #d4a94a);
+}
+.menu-divider-line:last-child {
+  background: linear-gradient(to left, transparent, #d4a94a);
+}
+.menu-divider-diamond {
+  width: 8px; height: 8px;
+  background: #d4a94a; transform: rotate(45deg);
+}
+
+/* Tabs */
+.menu-tabs {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  border: 1px solid rgba(212,169,74,0.2);
+  width: fit-content; margin: 0 auto 3rem;
+  overflow: hidden;
+}
+.menu-tab {
+  padding: 0.7rem 1.4rem;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: #f5e6c8;
+  opacity: 0.5;
+  cursor: pointer;
+  border: none; background: transparent;
+  border-right: 1px solid rgba(212,169,74,0.2);
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.menu-tab:last-child { border-right: none; }
+.menu-tab.active { background: #e8831a; color: #0f0a04; opacity: 1; }
+.menu-tab:hover:not(.active) { opacity: 0.85; background: rgba(232,131,26,0.12); }
+
+/* Panels */
+.menu-panel { display: none; animation: menuFadeIn 0.4s ease; }
+.menu-panel.active { display: block; }
+@keyframes menuFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.menu-cat-title {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 1.8rem; font-style: italic;
+  color: #d4a94a; text-align: center; margin-bottom: 0.4rem;
+}
+.menu-cat-sub {
+  text-align: center; font-size: 0.82rem;
+  color: #f5e6c8; opacity: 0.45;
+  letter-spacing: 0.08em; margin-bottom: 2.5rem;
+}
+
+/* Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px;
+  border: 1px solid rgba(212,169,74,0.1);
+  margin-bottom: 2rem;
+}
+.menu-item {
+  padding: 1.4rem 1.8rem;
+  background: #1c1007;
+  border: 1px solid rgba(212,169,74,0.07);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s;
+  position: relative; overflow: hidden;
+}
+.menu-item::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: #e8831a;
+  transform: scaleY(0); transition: transform 0.3s;
+}
+.menu-item:hover { background: #2e1c0a; }
+.menu-item:hover::before { transform: scaleY(1); }
+.menu-item-name {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 1.1rem; font-weight: 500; color: #f5e6c8;
+}
+.menu-item-desc {
+  font-size: 0.76rem; color: #f5e6c8;
+  opacity: 0.45; margin-top: 0.2rem;
+}
+.menu-item-price {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 1rem; color: #d4a94a;
+  white-space: nowrap; margin-left: 1.2rem; flex-shrink: 0;
+}
+.menu-item-price::before {
+  content: '₹'; font-size: 0.65rem;
+  vertical-align: super; margin-right: 1px;
+}
+
+/* Featured item */
+.menu-featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(232,131,26,0.14), rgba(28,16,7,0.9));
+  border: 1px solid rgba(232,131,26,0.3) !important;
+  padding: 1.8rem 2rem;
+}
+.menu-badge {
+  display: inline-block;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.52rem; letter-spacing: 0.28em;
+  background: #e8831a; color: #0f0a04;
+  padding: 0.18rem 0.55rem; margin-bottom: 0.5rem;
+}
+
+/* Sub-category header (Milkshakes / Thick Shakes) */
+.menu-subcat-header {
+  text-align: center; margin: 2rem 0 1.2rem;
+}
+.menu-subcat-badge {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.62rem; letter-spacing: 0.28em;
+  border: 1px solid; padding: 0.28rem 1.2rem;
+  display: inline-block;
+}
+.badge-orange { color: #e8831a; border-color: rgba(232,131,26,0.45); }
+.badge-gold   { color: #d4a94a; border-color: rgba(212,169,74,0.45); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .menu-tab { padding: 0.55rem 0.9rem; font-size: 0.55rem; }
+  .menu-featured { grid-column: auto; }
+}
+</style>
   /* Divider */
   .divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--blue), transparent); margin-top: 18px; border-radius: 2px; }
 </style>
@@ -497,6 +656,285 @@
     </div>
   </div>
 </section>
+<section id="menu">
+  <div class="menu-container">
+
+    <p class="menu-section-label">The Menu</p>
+    <h2 class="menu-section-title">Crafted with <span>Passion</span></h2>
+    <div class="menu-divider">
+      <div class="menu-divider-line"></div>
+      <div class="menu-divider-diamond"></div>
+      <div class="menu-divider-line"></div>
+    </div>
+
+    <!-- ── TABS ── -->
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="fscSwitchTab(this,'hot')">☕ HOT BEVERAGES</button>
+      <button class="menu-tab" onclick="fscSwitchTab(this,'cold')">🧊 COLD BEVERAGES</button>
+      <button class="menu-tab" onclick="fscSwitchTab(this,'shakes')">🥤 MILK SHAKES</button>
+    </div>
+
+    <!-- ══════ HOT BEVERAGES ══════ -->
+    <div class="menu-panel active" id="fsc-panel-hot">
+      <p class="menu-cat-title">Hot Beverages</p>
+      <p class="menu-cat-sub">Expertly brewed · Served with love</p>
+      <div class="menu-grid">
+
+        <!-- Featured -->
+        <div class="menu-item menu-featured">
+          <div>
+            <div class="menu-badge">CHEF'S PICK</div>
+            <div class="menu-item-name">Caramel Cappuccino</div>
+            <div class="menu-item-desc">Velvety espresso with caramel-kissed milk foam</div>
+          </div>
+          <div class="menu-item-price">189</div>
+        </div>
+
+        <!-- Coffee -->
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Espresso</div>
+            <div class="menu-item-desc">Pure, bold & concentrated shot</div>
+          </div>
+          <div class="menu-item-price">89</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">American Espresso</div>
+            <div class="menu-item-desc">Espresso diluted with hot water</div>
+          </div>
+          <div class="menu-item-price">99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cappuccino</div>
+            <div class="menu-item-desc">Espresso with steamed & frothed milk</div>
+          </div>
+          <div class="menu-item-price">149</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Café Latte</div>
+            <div class="menu-item-desc">Smooth espresso with creamy steamed milk</div>
+          </div>
+          <div class="menu-item-price">149</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Café Mocha</div>
+            <div class="menu-item-desc">Espresso, chocolate & steamed milk</div>
+          </div>
+          <div class="menu-item-price">169</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hazelnut Cappuccino</div>
+            <div class="menu-item-desc">Cappuccino with rich hazelnut syrup</div>
+          </div>
+          <div class="menu-item-price">189</div>
+        </div>
+
+        <!-- Teas & Hot Drinks -->
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Lemon Tea</div>
+            <div class="menu-item-desc">Soothing hot tea with fresh lemon</div>
+          </div>
+          <div class="menu-item-price">99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Ginger Lemon Tea</div>
+            <div class="menu-item-desc">Zesty ginger with lemon & tea</div>
+          </div>
+          <div class="menu-item-price">99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hot Chocolate</div>
+            <div class="menu-item-desc">Rich, velvety dark chocolate drink</div>
+          </div>
+          <div class="menu-item-price">149</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hot Pepper Milk Tea</div>
+            <div class="menu-item-desc">Spiced pepper-infused warm milk tea</div>
+          </div>
+          <div class="menu-item-price">99</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hot Badam Milk Tea</div>
+            <div class="menu-item-desc">Warm almond milk tea with Indian spices</div>
+          </div>
+          <div class="menu-item-price">99</div>
+        </div>
+
+      </div>
+    </div><!-- /hot panel -->
+
+
+    <!-- ══════ COLD BEVERAGES ══════ -->
+    <div class="menu-panel" id="fsc-panel-cold">
+      <p class="menu-cat-title">Cold Beverages</p>
+      <p class="menu-cat-sub">Chilled to perfection · Refreshingly crafted</p>
+      <div class="menu-grid">
+
+        <div class="menu-item menu-featured">
+          <div>
+            <div class="menu-badge">BESTSELLER</div>
+            <div class="menu-item-name">Caramel Frappe</div>
+            <div class="menu-item-desc">Blended caramel, espresso & cream — pure indulgence</div>
+          </div>
+          <div class="menu-item-price">199</div>
+        </div>
+
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Ice American</div>
+            <div class="menu-item-desc">Chilled americano over fresh ice</div>
+          </div>
+          <div class="menu-item-price">139</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Classic Cold Coffee</div>
+            <div class="menu-item-desc">Smooth chilled coffee blended to perfection</div>
+          </div>
+          <div class="menu-item-price">159</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cold Coffee Frappe</div>
+            <div class="menu-item-desc">Iced blended coffee with creamy foam</div>
+          </div>
+          <div class="menu-item-price">199</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Cold Mocha Frappe</div>
+            <div class="menu-item-desc">Chocolate espresso frappe, blended cold</div>
+          </div>
+          <div class="menu-item-price">199</div>
+        </div>
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-name">Hazelnut Frappe</div>
+            <div class="menu-item-desc">Nutty hazelnut blended with iced espresso</div>
+          </div>
+          <div class="menu-item-price">199</div>
+        </div>
+
+      </div>
+    </div><!-- /cold panel -->
+
+
+    <!-- ══════ MILK SHAKES ══════ -->
+    <div class="menu-panel" id="fsc-panel-shakes">
+      <p class="menu-cat-title">Milk Shakes & Thick Shakes</p>
+      <p class="menu-cat-sub">Available in 9 irresistible flavours</p>
+
+      <!-- Milk Shakes ₹189 -->
+      <div class="menu-subcat-header">
+        <span class="menu-subcat-badge badge-orange">MILK SHAKES &nbsp;·&nbsp; ₹189</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item menu-featured">
+          <div>
+            <div class="menu-badge">FAN FAVOURITE</div>
+            <div class="menu-item-name">KitKat Milk Shake</div>
+            <div class="menu-item-desc">Thick chocolate shake with KitKat crunch</div>
+          </div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Biscoff</div><div class="menu-item-desc">Caramelised Biscoff blended with milk</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Strawberry</div><div class="menu-item-desc">Fresh strawberry blended with chilled milk</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Pista</div><div class="menu-item-desc">Creamy pistachio milk shake</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Vanilla</div><div class="menu-item-desc">Classic smooth vanilla milk shake</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Chocolate</div><div class="menu-item-desc">Rich dark chocolate milk shake</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Mango</div><div class="menu-item-desc">Tropical Alphonso mango blended fresh</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Oreo</div><div class="menu-item-desc">Creamy Oreo cookie blended perfection</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Bourbon</div><div class="menu-item-desc">Bourbon biscuit blended with milk & ice cream</div></div>
+          <div class="menu-item-price">189</div>
+        </div>
+      </div>
+
+      <!-- Thick Shakes ₹219 -->
+      <div class="menu-subcat-header">
+        <span class="menu-subcat-badge badge-gold">THICK SHAKES &nbsp;·&nbsp; ₹219</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item menu-featured">
+          <div>
+            <div class="menu-badge">MUST TRY</div>
+            <div class="menu-item-name">KitKat Thick Shake</div>
+            <div class="menu-item-desc">Extra-thick KitKat shake loaded with ice cream</div>
+          </div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Biscoff</div><div class="menu-item-desc">Dense Biscoff cream thick shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Strawberry</div><div class="menu-item-desc">Extra thick strawberry ice cream shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Pista</div><div class="menu-item-desc">Loaded pistachio ice cream thick shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Vanilla</div><div class="menu-item-desc">Rich vanilla bean extra thick shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Chocolate</div><div class="menu-item-desc">Double chocolate extra thick shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Mango</div><div class="menu-item-desc">Alphonso mango extra thick shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Oreo</div><div class="menu-item-desc">Loaded Oreo dense cream thick shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Bourbon</div><div class="menu-item-desc">Extra thick bourbon biscuit shake</div></div>
+          <div class="menu-item-price">219</div>
+        </div>
+      </div>
+
+    </div><!-- /shakes panel -->
+
+  </div><!-- /menu-container -->
+</section>
+
+
 
 <!-- CONTACT -->
 <section id="contact">
@@ -892,6 +1330,15 @@ window.addEventListener('scroll', () => {
   const nav = document.getElementById('navbar');
   nav.style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.5)' : 'none';
 });
+</script>
+<script>
+function fscSwitchTab(btn, panel) {
+  // deactivate all tabs & panels inside this menu
+  document.querySelectorAll('.menu-tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.menu-panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('fsc-panel-' + panel).classList.add('active');
+}
 </script>
 </body>
 </html>
